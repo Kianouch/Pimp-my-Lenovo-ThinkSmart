@@ -4,7 +4,8 @@
 # Usage: ./01_root_edl.sh conf/<name>.conf [read|patch|write|all] [--dry-run] [--serial S] [--yes]
 . "$(dirname "$0")/lib/commun.sh"
 PHASE="${EXTRA_ARGS[0]:-all}"
-MAGISK_APK="$(ls "$DL_DIR"/Magisk-v*.apk 2>/dev/null | sort -V | tail -1)"
+# MAGISK_APK (conf) pins a version; Magisk v31.1 magiskboot fails on this zImage kernel ("invalid gzip header"), v30.7 works
+[ -n "${MAGISK_APK:-}" ] || MAGISK_APK="$(ls "$DL_DIR"/Magisk-v*.apk 2>/dev/null | sort -V | tail -1)"
 [ -n "$MAGISK_APK" ] || [ "$DRY_RUN" = 1 ] || die "no Magisk-v*.apk in $DL_DIR (run 00_telecharger.sh)"
 LOADER_OPT=(); [ -n "$EDL_LOADER" ] && LOADER_OPT=(--loader="$EDL_LOADER")
 ORIG="$ETAT/boot-orig.img"; PATCHED="$ETAT/boot-magisk.img"
@@ -49,8 +50,9 @@ phase_patch() {
   run unzip -qo "$MAGISK_APK" 'assets/*' 'lib/armeabi-v7a/*' -d "$W"
   for b in magiskboot magiskinit magisk magiskpolicy init-ld busybox; do run cp "$W/lib/armeabi-v7a/lib$b.so" "$W/$b"; done
   run cp "$W/assets/boot_patch.sh" "$W/assets/util_functions.sh" "$W/"
+  if [ -f "$W/assets/stub.apk" ] || [ "$DRY_RUN" = 1 ]; then run cp "$W/assets/stub.apk" "$W/"; fi   # Magisk <= 30.x needs it
   adbs "rm -rf $T && mkdir -p $T"
-  for f in magiskboot magiskinit magisk magiskpolicy init-ld busybox boot_patch.sh util_functions.sh; do run A push "$W/$f" "$T/$f"; done
+  for f in magiskboot magiskinit magisk magiskpolicy init-ld busybox boot_patch.sh util_functions.sh stub.apk; do [ -e "$W/$f" ] || [ "$DRY_RUN" = 1 ] || continue; run A push "$W/$f" "$T/$f"; done
   run A push "$ORIG" "$T/boot.img"
   # stock 8.1, /data encrypted -> keep forceencrypt; verity removed like the Magisk app does on legacy devices
   adbs "cd $T && chmod 755 * && KEEPVERITY=false KEEPFORCEENCRYPT=true sh ./boot_patch.sh $T/boot.img"

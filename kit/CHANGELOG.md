@@ -2,6 +2,15 @@
 
 All notable changes to this kit. Format: [Keep a Changelog](https://keepachangelog.com), versions: SemVer.
 
+## [0.1.1] - 2026-12-18
+First real run on hardware (unit A): steps 01–07 completed, Home Assistant in kiosk mode, WebView 138, ADB over Wi-Fi.
+### Changed
+- `MAGISK_APK` (conf) pins a Magisk version. Magisk v31.x `magiskboot` cannot unpack this zImage kernel ("invalid gzip header"); v30.7 is tested and set in `exemple.conf`.
+### Fixed
+- `01_root_edl.sh` pushes `stub.apk`, required by Magisk 30.x `boot_patch.sh`.
+- `06_reglages.sh` installs the kiosk paused: its watchdog closed the Home Assistant login page during onboarding.
+  Resume after the first login with `adb shell rm /data/local/tmp/tsv-pause`.
+
 ## [0.1.0] - 2026-12-18
 ### Added
 - Read-only audit script (`audit_ecran.sh`): firmware, bootloader, WebView, apps, memory, storage, Wi-Fi, video codecs.

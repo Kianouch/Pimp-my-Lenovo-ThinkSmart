@@ -3,7 +3,7 @@
 #  name (NOM), brightness (LUMINOSITE 0-255), screen timeout (VEILLE_MIN, 0 = never), density (DENSITE, empty = stock),
 #  ORIENTATION portrait|paysage, LANCEUR=ha -> Magisk module tsv-kiosk: starts HA at boot and brings it back to the
 #  foreground (watchdog), hostname=NOM, optional boot animation (LOGO_DEMARRAGE = path to a bootanimation.zip).
-#  Pause the watchdog:  adb shell touch /data/local/tmp/tsv-pause   (resume: rm it)
+#  The kiosk is installed paused (first HA login). Pause the watchdog:  adb shell touch /data/local/tmp/tsv-pause   (resume: rm it)
 # Usage: ./06_reglages.sh conf/<name>.conf [--dry-run] [--serial S]
 . "$(dirname "$0")/lib/commun.sh"
 need_device
@@ -68,5 +68,8 @@ if [ -n "$LOGO_DEMARRAGE" ]; then
   run mkdir -p "$MOD/system/media"; run cp "$LOGO_DEMARRAGE" "$MOD/system/media/bootanimation.zip"
 fi
 install_module "$MOD" tsv-kiosk
-log "Reboot to activate the kiosk. Then open Home Assistant once and log in to ${HA_URL:-your HA URL} (device name: $NOM)."
+# The watchdog would close the HA login page (browser tab) during onboarding: start paused until the first login
+adbs "touch /data/local/tmp/tsv-pause"
+log "Reboot to activate the kiosk (it starts PAUSED). Open Home Assistant, log in to ${HA_URL:-your HA URL} (device name: $NOM),"
+log "then resume the watchdog:  adb -s ${SERIAL:-<serial>} shell rm /data/local/tmp/tsv-pause"
 exit 0

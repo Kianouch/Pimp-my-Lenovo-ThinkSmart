@@ -26,12 +26,12 @@ ADB_WIFI_PORT=5555; LUMINOSITE=120; VEILLE_MIN=0; DENSITE=""; ORIENTATION="portr
 WEBVIEW="google"; WEBVIEW_APK=""; STORE="aurora"; LANCEUR="ha"; LANCEUR_SECOURS=""
 APPS_SOCLE="homeassistant emby firefox"; APPS=""; GARDER=""; RETIRER_TIERS="ask"
 LOGO_DEMARRAGE=""; EDL_LOADER=""; DESACTIVER_DEFAUT="com.microsoft.skype.teams.ipphone com.microsoft.teams.ipphone.admin.agent com.microsoft.teams.ipphone.partner.agent com.microsoft.windowsintune.companyportal com.lenovo.mdm.admin.agent com.lenovo.mdm.partner.agent com.kingston.kioskmodeapp"
-DESACTIVER_PLUS=""
+DESACTIVER_PLUS=""; MAGISK_APK=""
 # shellcheck disable=SC1090
 . "$CONF"
 [ -n "$NOM" ] || { echo "NOM is empty in $CONF"; exit 2; }
 abs() { case "$1" in ""|/*) echo "$1";; *) echo "$KIT_DIR/$1";; esac; }
-LOGO_DEMARRAGE="$(abs "$LOGO_DEMARRAGE")"; EDL_LOADER="$(abs "$EDL_LOADER")"; WEBVIEW_APK="$(abs "$WEBVIEW_APK")"
+LOGO_DEMARRAGE="$(abs "$LOGO_DEMARRAGE")"; EDL_LOADER="$(abs "$EDL_LOADER")"; WEBVIEW_APK="$(abs "$WEBVIEW_APK")"; MAGISK_APK="$(abs "$MAGISK_APK")"
 
 ETAT="$KIT_DIR/etat/$NOM"; mkdir -p "$ETAT"
 LOG="$ETAT/journal.log"
