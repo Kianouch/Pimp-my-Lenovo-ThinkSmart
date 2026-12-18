@@ -24,12 +24,12 @@ The stock Teams firmware (`CD-18781Y.200628.084`) forces the system **WebView 61
 
 ## The recipe
 
-Base: **stock Teams firmware + Magisk root + modern WebView + microG**. It applies to any unit that ships with the Teams firmware, without erasing user data. Details: [`template/RECIPE.md`](template/RECIPE.md).
+Base: **stock Teams firmware + Magisk root + modern WebView (Google WebView 138) + Aurora Store**. It applies to any unit that ships with the Teams firmware, without erasing user data. Details: [`template/RECIPE.md`](template/RECIPE.md).
 
 1. **Audit** (read-only, USB ADB): firmware, packages, memory, storage, Wi-Fi, codecs.
 2. **Root without unlocking or wiping**: read the `boot` partition in Qualcomm EDL mode, keep a backup, patch it with Magisk, write it back. Nothing else is touched.
 3. **Modern WebView**, made mandatory through a Magisk module.
-4. **Services**: microG + Play Store (or Aurora Store).
+4. **Store**: Aurora Store (anonymous Play Store client). microG is optional: it needs signature spoofing, which the stock firmware lacks.
 5. **Debloat**: disable the Kingston kiosk, Teams, Intune and Lenovo MDM leftovers; remove unneeded apps. Logged, reversible.
 6. **Apps**: Home Assistant (used as the home screen, shown 24/7), Emby, Firefox as fallback, plus per-unit options.
 7. **Settings**: device name, brightness, never sleep, density, Home Assistant boot animation.
@@ -72,6 +72,7 @@ Newest first.
 
 | Version | Date | Topic | What changed | Result |
 |:---:|:---:|---|---|---|
+| **0.4** | 2026-12-18 | 🛠️ Kit | • Scripts for the whole recipe in [`kit/`](kit/) (download, EDL root, WebView overlay, store, debloat, apps, kiosk, Wi-Fi ADB, undo), all with `--dry-run`<br>• Verified EDL loader hash<br>• Store: Aurora Store by default, Home Assistant *minimal* | Dry-run only, nothing changed on the devices yet |
 | **0.3** | 2026-12-18 | 🧩 Template | • Per-unit variables file and shared recipe<br>• Home Assistant as home screen, shown 24/7<br>• Core apps: Home Assistant, Emby, Firefox<br>• README in English | Nothing changed on the devices yet |
 | **0.2** | 2026-12-18 | 🔍 Audit | • Read-only audit of 3 units over USB ADB<br>• Root cause found: stock firmware forces WebView 61 (2017)<br>• Side-by-side comparison | Nothing changed on the devices |
 | **0.1** | 2026-12-18 | 📋 Start | • Project created<br>• Model identified: ThinkSmart View CD-18781Y, Android 8.1<br>• Unlock options listed (EDL + Magisk, LineageOS, postmarketOS) | — |
