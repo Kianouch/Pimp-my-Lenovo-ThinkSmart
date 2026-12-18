@@ -9,7 +9,7 @@ Chaque écran a son fichier de variables (`ecran.exemple.conf` → `<nom>.conf`)
 3. **Moteur web** récent rendu obligatoire (module Magisk).
 4. **Services** : microG + Play Store, ou Aurora.
 5. **Nettoyage** : retrait du kiosque Kingston, de Teams, d'Intune et du MDM Lenovo.
-6. **Apps** de la liste `APPS`, lanceur, logo de démarrage.
+6. **Apps** : socle commun (Home Assistant, Emby, Firefox) + options de `APPS`. L'app Home Assistant sert d'écran d'accueil et reste affichée 24 h/24, logo HA au démarrage.
 7. **Réglages** : nom, luminosité, veille, densité.
 8. **ADB en Wi-Fi permanent**, puis débranchement : la suite se fait sans câble.
 9. **Home Assistant** : connexion de l'app (à faire sur l'écran), nom et pièce dans HA.
