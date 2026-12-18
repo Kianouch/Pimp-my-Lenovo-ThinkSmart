@@ -1,0 +1,8 @@
+telechargements/
+build/
+etat/
+cle/
+firmware/
+assets/*.zip
+conf/*.conf
+!conf/exemple.conf

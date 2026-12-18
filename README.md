@@ -38,6 +38,10 @@ Base: **stock Teams firmware + Magisk root + modern WebView + microG**. It appli
 
 **EDL mode:** power off, hold **both volume buttons** while powering on. The screen stays black. Use a USB 2.0 port connected directly to the computer (no hub).
 
+## Scripts
+
+The recipe is automated in [`kit/`](kit/): one script per step (`00`–`07`), `--dry-run` everywhere, an undo journal per unit (`annuler.sh`). See [`kit/README.md`](kit/README.md) and [`kit/CHANGELOG.md`](kit/CHANGELOG.md).
+
 ## Template
 
 Each unit gets a `<name>.conf` copied from [`template/screen.example.conf`](template/screen.example.conf): name, room, Home Assistant URL, brightness, sleep, density, web engine, store, launcher, apps, boot logo. The recipe is the same for every unit, so new units are set up the same way.
