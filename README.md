@@ -6,11 +6,20 @@ Transformer trois écrans **Lenovo ThinkSmart View** (modèle CD-18781Y, Android
 
 ## Où on en est
 
-1. **Audit** des trois écrans (système, firmware, apps, performances) : à faire.
-2. **Comparatif** des trois écrans : à faire.
+1. **Audit** des trois écrans : fait (18/12/2026).
+2. **Comparatif** des trois écrans : fait, voir ci-dessous.
 3. **Plan d'action** écran par écran : à faire.
 
-L'écran de la cuisine est le premier visé : l'app Home Assistant n'a pas pu y être installée, il passe par Chrome.
+Matériel identique sur les trois (Snapdragon 8 cœurs, 2 Go de mémoire, écran 8 pouces 800×1280). Seul le logiciel diffère :
+
+| | Cuisine | Entrée | Salon |
+|---|---|---|---|
+| Système | Teams d'origine (2020) | Teams, rooté Magisk | Kingston OS de test (userdebug) |
+| Moteur web | WebView 61 (2017) ❌ | Bromite 108 ✅ | WebView 116 ✅ |
+| App Home Assistant | ❌ impossible | ✅ | ✅ |
+| Stockage libre | 1,5 Go | ⚠️ 159 Mo | ⚠️ 117 Mo |
+
+**Pourquoi l'app HA ne marchait pas dans la cuisine** : le firmware Teams impose un moteur web de 2017 (WebView 61), trop vieux pour l'interface actuelle de Home Assistant. Installer une WebView récente ne suffit pas, le firmware la refuse. Il faut le root pour l'autoriser.
 
 ## Méthode envisagée
 
@@ -31,4 +40,5 @@ La plus récente en haut.
 
 | Version | Date | Thème | Ce qui a changé | Résultat |
 |:---:|:---:|---|---|---|
+| **0.2** | 18/12/2026 | 🔍 Audit | • Audit en lecture seule des trois écrans par ADB en USB<br>• Cause trouvée pour la cuisine : moteur web de 2017 imposé par le firmware<br>• Comparatif des trois écrans | Rien n'a été modifié sur les écrans |
 | **0.1** | 18/12/2026 | 📋 Démarrage | • Création du projet<br>• Modèle identifié : ThinkSmart View CD-18781Y, Android 8.1, trois écrans<br>• Méthode de déblocage repérée (EDL puis LineageOS 15.1) | Rien n'a encore été modifié sur les écrans |
