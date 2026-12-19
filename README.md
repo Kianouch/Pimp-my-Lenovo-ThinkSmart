@@ -72,6 +72,7 @@ Newest first.
 
 | Version | Date | Topic | What changed | Result |
 |:---:|:---:|---|---|---|
+| **0.6** | 2026-12-19 | 🏁 All units | • Units A, B and C all run the same setup: Home Assistant *minimal* in kiosk mode, Google WebView 138, Emby, Firefox, Aurora, permanent ADB over Wi-Fi<br>• Unit B kept its existing Magisk 27; unit C (Kingston OS userdebug) got Magisk 30.7 over EDL, its stock `su` masked by a Magisk module<br>• Debloat freed 1–2.7 GB per unit<br>• Kit 0.1.2 | ✅ 3/3 units show Home Assistant 24/7 |
 | **0.5** | 2026-12-18 | 🚀 First unit | • Unit A went through the whole kit for real (steps 01–07), no data wipe<br>• Magisk 30.7 (31.1 cannot unpack this kernel), pinned via `MAGISK_APK`<br>• Home Assistant *minimal* in kiosk mode at boot, Google WebView 138, permanent ADB over Wi-Fi<br>• Kit 0.1.1 | ✅ Unit A shows Home Assistant 24/7 |
 | **0.4** | 2026-12-18 | 🛠️ Kit | • Scripts for the whole recipe in [`kit/`](kit/) (download, EDL root, WebView overlay, store, debloat, apps, kiosk, Wi-Fi ADB, undo), all with `--dry-run`<br>• Verified EDL loader hash<br>• Store: Aurora Store by default, Home Assistant *minimal* | Dry-run only, nothing changed on the devices yet |
 | **0.3** | 2026-12-18 | 🧩 Template | • Per-unit variables file and shared recipe<br>• Home Assistant as home screen, shown 24/7<br>• Core apps: Home Assistant, Emby, Firefox<br>• README in English | Nothing changed on the devices yet |

@@ -21,7 +21,7 @@ elif ! q "pm list packages $WV" | grep -qx "package:$WV"; then
   if [ -d "$WEBVIEW_APK" ]; then run A install-multiple -r "$WEBVIEW_APK"/*.apk; else run A install -r "$WEBVIEW_APK"; fi
   undo_sh "pm uninstall $WV"
 fi
-if q "pm list packages -d" | grep -qx "package:$WV"; then adbs "pm enable $WV"; undo_sh "pm disable-user --user 0 $WV"; fi
+if q "pm list packages -d" | grep -qx "package:$WV"; then sus "pm enable $WV"; undo_sh "pm disable-user --user 0 $WV"; fi
 
 # 2. signature of the provider + framework-res of THIS device
 APKPATH="$(q "pm path $WV" | grep -m1 base.apk | sed 's/^package://')"
@@ -67,6 +67,14 @@ run bash -c "apksigner sign --ks '$KS' --ks-pass file:'$PW' --out '$MOD/system/v
 
 # 5. install module, reboot, select provider
 install_module "$MOD" tsv-webview
+
+# Firmwares that ship their own su (e.g. Kingston OS userdebug: /system/xbin/su) make Magisk report an
+# "abnormal state": mask it with an empty file through a Magisk module (undo = remove the module).
+if q "ls -l /system/xbin/su" | grep -q -- '-rws'; then
+  H="$KIT_DIR/build/hide-su"; run rm -rf "$H"; run mkdir -p "$H/system/xbin"
+  [ "$DRY_RUN" = 1 ] || { : > "$H/system/xbin/su"; printf 'id=tsv-hide-su\nname=TSV hide stock su\nversion=1.0\nversionCode=1\nauthor=tsv-kit\ndescription=Masks the firmware su so Magisk is the only su\n' > "$H/module.prop"; }
+  install_module "$H" tsv-hide-su
+fi
 run A reboot; [ "$DRY_RUN" = 1 ] || { A wait-for-device; until [ "$(q getprop sys.boot_completed)" = 1 ]; do sleep 3; done; }
 adbs "cmd webviewupdate set-webview-implementation $WV"
 undo_sh "cmd webviewupdate set-webview-implementation com.android.webview"

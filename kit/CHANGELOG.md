@@ -2,6 +2,15 @@
 
 All notable changes to this kit. Format: [Keep a Changelog](https://keepachangelog.com), versions: SemVer.
 
+## [0.1.2] - 2026-12-19
+All three units aligned (A: stock firmware, B: already rooted with Magisk 27, C: Kingston OS userdebug).
+### Added
+- `02_webview.sh` masks a firmware-provided `/system/xbin/su` with the `tsv-hide-su` Magisk module
+  (Magisk otherwise reports an "abnormal state").
+- `WEBVIEW_APK` can point at a Google WebView 138 APK pulled from a working unit.
+### Fixed
+- `02_webview.sh` re-enables a disabled WebView provider as root (the shell user could not).
+
 ## [0.1.1] - 2026-12-18
 First real run on hardware (unit A): steps 01–07 completed, Home Assistant in kiosk mode, WebView 138, ADB over Wi-Fi.
 ### Changed
